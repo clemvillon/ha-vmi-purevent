@@ -3,6 +3,9 @@
   "name": "VMI Purevent (VisionAir)",
   "bluetooth": [
     {
+      "service_data_uuid": "0003cab5-0000-1000-8000-00805f9b0131"
+    },
+    {
       "service_uuid": "0003cbbb-0000-1000-8000-00805f9b0131"
     }
   ],
