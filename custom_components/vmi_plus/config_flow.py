@@ -58,7 +58,13 @@ class VmiConfigFlow(ConfigFlow, domain=DOMAIN):
         for info in async_discovered_service_info(self.hass, connectable=True):
             if info.address in deja:
                 continue
-            if SERVICE_COMMANDE_UUID in (info.service_uuids or []):
+            uuids_annonces = set(info.service_uuids or []) | set(
+                (info.service_data or {}).keys()
+            )
+            if (
+                SERVICE_COMMANDE_UUID in uuids_annonces
+                or "0003cab5-0000-1000-8000-00805f9b0131" in uuids_annonces
+            ):
                 self._decouvertes[info.address] = info.name or info.address
 
         if not self._decouvertes:
